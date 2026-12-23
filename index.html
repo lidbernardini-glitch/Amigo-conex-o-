@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Conexão • Natal 2026</title>
+<style>
+:root{--green:#123d32;--deep:#0b2b24;--red:#a83232;--gold:#f3d58b;--cream:#fff8e9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--cream);background:radial-gradient(circle at 15% 10%,#285b45 0,#123d32 42%,#081f1a 100%);display:grid;place-items:center;padding:22px;overflow-x:hidden}
+main{width:min(100%,520px);text-align:center;border:1px solid rgba(243,213,139,.55);border-radius:26px;padding:30px 22px;background:rgba(5,28,23,.55);box-shadow:0 22px 70px #0006;position:relative}
+.kicker{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
+h1{font-size:clamp(36px,10vw,54px);line-height:1;margin:12px 0 8px;color:var(--gold);text-shadow:0 3px 0 #713323}
+.sub{font-size:17px;line-height:1.5;margin:0 auto 22px;max-width:360px}
+.garland{font-size:27px;letter-spacing:8px;margin:4px 0 15px}
+label{display:block;text-align:left;font: bold 13px Arial,sans-serif;color:var(--gold);margin:18px 0 8px}
+select{width:100%;padding:15px;border-radius:12px;border:1px solid #d6bd7d;background:var(--cream);color:#18372d;font-size:16px}
+button{width:100%;border:0;border-radius:999px;padding:16px 18px;margin-top:15px;background:linear-gradient(135deg,#f6df9e,#d6a94e);color:#33220d;font-weight:bold;font-size:15px;letter-spacing:.06em;cursor:pointer;box-shadow:0 5px 0 #8b642a}
+button:active{transform:translateY(2px);box-shadow:0 3px 0 #8b642a}
+#result{display:none;margin-top:24px;padding:22px 16px;border:1px dashed var(--gold);border-radius:18px;background:#ffffff0d}
+#result .small{font:12px Arial,sans-serif;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+#partner{font-size:32px;color:var(--gold);margin:9px 0}
+#phrase{font-size:18px;line-height:1.45}
+.note{font:12px/1.5 Arial,sans-serif;color:#e8ddc4;margin:20px 0 0}
+footer{font:12px Arial,sans-serif;color:#d8c89f;margin-top:22px}
+.snow{position:fixed;top:-20px;color:#fff9;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="garland">🎄 ✨ 🎄</div>
+  <div class="kicker">Natal em família • 2026</div>
+  <h1>AMIGO<br>CONEXÃO</h1>
+  <p class="sub">Tem gente que completa a gente… e tem gente que completa até a frase! ❤️</p>
+  <label for="person">ESCOLHA SEU NOME</label>
+  <select id="person">
+    <option value="">Selecione seu nome</option>
+    <option>GABRIELLA</option><option>MATHEUS</option>
+    <option>ISABELLA</option><option>BIA</option>
+    <option>LUIZ</option><option>LIDIANE</option>
+    <option>VANESSA</option><option>ANA</option>
+    <option>GUSTAVO</option><option>LARA/ALICE</option>
+    <option>GUI</option><option>EDLA</option>
+  </select>
+  <button id="reveal">REVELAR MINHA CONEXÃO 🎁</button>
+  <section id="result" aria-live="polite">
+    <div class="small">Sua conexão de Natal é</div>
+    <div id="partner"></div>
+    <div id="phrase"></div>
+    <p class="note">Agora não conte para todo mundo antes da hora! 😉</p>
+  </section>
+  <p class="note">Cada nome revela sua dupla pela frase que se completa. Um Natal cheio de risadas, carinho e conexão!</p>
+  <footer>Feito com ❤️ para nossa família</footer>
+</main>
+<script>
+const pairs = {
+ "GABRIELLA": ["MATHEUS","SOU A ALÇA DA MALA"],
+ "MATHEUS": ["GABRIELLA","SOU A MALA SEM ALÇA"],
+ "ISABELLA": ["BIA","SOU A TAMPA DA PANELA"],
+ "BIA": ["ISABELLA","SOU A PANELA SEM TAMPA"],
+ "LUIZ": ["LIDIANE","SOU O DINHEIRO DA SUA CARTEIRA"],
+ "LIDIANE": ["LUIZ","SOU A CARTEIRA SEM DINHEIRO"],
+ "VANESSA": ["ANA","SOU A LARANJA DO SEU BAGAÇO"],
+ "ANA": ["VANESSA","SOU O BAGAÇO DA LARANJA"],
+ "GUSTAVO": ["LARA/ALICE","SOU A METADE DA FOFOCA"],
+ "LARA/ALICE": ["GUSTAVO","SOU A FOFOCA PELA METADE"],
+ "GUI": ["EDLA","SOU O MOLHO DO MACARRÃO"],
+ "EDLA": ["GUI","SOU O MACARRÃO SEM MOLHO"]
+};
+document.getElementById('reveal').addEventListener('click',()=>{
+ const name=document.getElementById('person').value;
+ const result=document.getElementById('result');
+ if(!name){alert('Escolha seu nome para revelar sua conexão!');return;}
+ document.getElementById('partner').textContent=pairs[name][0];
+ document.getElementById('phrase').textContent=pairs[name][1];
+ result.style.display='block';
+});
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(7+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.fontSize=(10+Math.random()*14)+'px';document.body.appendChild(s);}
+</script>
+</body>
+</html>
